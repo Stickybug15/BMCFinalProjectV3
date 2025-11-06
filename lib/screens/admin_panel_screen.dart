@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-
+import 'package:ecommerce_app/screens/admin_order_screen.dart'; // 1. ADD THIS
 class AdminPanelScreen extends StatefulWidget {
   const AdminPanelScreen({super.key});
 
@@ -89,7 +89,7 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Admin - Add Product')),
+      appBar: AppBar(title: const Text('Admin Panel'),),
       // 1. Lets the user scroll if the keyboard covers the fields
       body: SingleChildScrollView(
         child: Padding(
@@ -100,7 +100,36 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // 4. The "Image URL" text field
+
+                // 3. --- ADD THIS NEW BUTTON ---
+                ElevatedButton.icon(
+                  icon: const Icon(Icons.list_alt),
+                  label: const Text('Manage All Orders'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.indigo, // A different color
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    textStyle: const TextStyle(fontSize: 16),
+                  ),
+                  onPressed: () {
+                    // 4. Navigate to our new screen
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const AdminOrderScreen(),
+                      ),
+                    );
+                  },
+                ),
+    // 5. A divider to separate it
+    const Divider(height: 30, thickness: 1),
+
+    const Text(
+    'Add New Product',
+    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+    textAlign: TextAlign.center,
+    ),
+    const SizedBox(height: 10),
+
+            // 4. The "Image URL" text field
                 TextFormField(
                   controller: _imageUrlController,
                   decoration: const InputDecoration(labelText: 'Image URL'),
@@ -115,7 +144,6 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
                     return null;
                   },
                 ),
-                const SizedBox(height: 16),
 
                 // 5. The "Product Name" text field
                 TextFormField(
@@ -164,12 +192,14 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
                   child: _isLoading
                       ? const CircularProgressIndicator()
                       : const Text('Upload Product')
+
+
                 ),
               ],
-            ),
+            )
+    ),
           ),
         ),
-      ),
-    );
+      );
   }
 }

@@ -85,4 +85,5 @@ class DefaultFirebaseOptions {
     storageBucket: 'pantua-ecommerce-app.firebasestorage.app',
     measurementId: 'G-M7TW39GPQH',
   );
+
 }
